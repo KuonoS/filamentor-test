@@ -7,43 +7,63 @@
     <style>
         :root {
             --primary: #ff5722;
-            --primary-glow: rgba(255, 87, 34, 0.35);
+            --neon: #ff6a1a;
+            --neon-bright: #ff8c3b;
+            --primary-glow: rgba(255, 87, 34, 0.42);
             --primary-dark: #e64a19;
             --accent-blue: #3b82f6;
             --accent-green: #84cc16;
-            --bg-dark: #07080a;
-            --bg-card: #13161c;
-            --bg-card-2: #1a1e26;
+            --bg-dark: #050608;
+            --bg-card: rgba(16, 19, 25, 0.82);
+            --bg-card-2: rgba(24, 28, 36, 0.88);
             --text-light: #f4f4f6;
-            --text-muted: #a1a8b5;
-            --border: #282d38;
+            --text-muted: #b0b7c3;
+            --border: rgba(255, 106, 26, 0.24);
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
 
-        /* Sfondo nero con motivo ripetuto "Roberto 3D Lab" in arancione */
         body {
-            background-color: #060709;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='180' viewBox='0 0 340 180'%3E%3Cg transform='rotate(-22 170 90)'%3E%3Ctext x='20' y='65' fill='%23ff5722' fill-opacity='0.14' font-family='Segoe UI, Arial, sans-serif' font-weight='800' font-size='22' letter-spacing='1.5'%3ERoberto 3D Lab%3C/text%3E%3Ctext x='130' y='145' fill='%23ff5722' fill-opacity='0.14' font-family='Segoe UI, Arial, sans-serif' font-weight='800' font-size='22' letter-spacing='1.5'%3ERoberto 3D Lab%3C/text%3E%3C/g%3E%3C/svg%3E");
-            background-repeat: repeat;
+            position: relative;
+            min-height: 100vh;
+            background-color: #050608;
             color: var(--text-light);
             line-height: 1.6;
+            overflow-x: hidden;
         }
+
+        /* Layer Neon "Roberto 3D Lab" esteso a tutta la pagina */
+        .neon-bg-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-color: #050608;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='190' viewBox='0 0 360 190'%3E%3Cdefs%3E%3Cfilter id='neonGlow' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='3.2' result='blur1'/%3E%3CfeGaussianBlur stdDeviation='7.5' result='blur2'/%3E%3CfeMerge%3E%3CfeMergeNode in='blur2'/%3E%3CfeMergeNode in='blur1'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Cg transform='rotate(-22 180 95)' filter='url(%23neonGlow)'%3E%3Ctext x='18' y='66' fill='%23ff7b29' fill-opacity='0.68' stroke='%23ffb37a' stroke-opacity='0.35' stroke-width='0.6' font-family='Segoe UI, Arial, sans-serif' font-weight='900' font-size='23' letter-spacing='2'%3ERoberto 3D Lab%3C/text%3E%3Ctext x='135' y='152' fill='%23ff7b29' fill-opacity='0.68' stroke='%23ffb37a' stroke-opacity='0.35' stroke-width='0.6' font-family='Segoe UI, Arial, sans-serif' font-weight='900' font-size='23' letter-spacing='2'%3ERoberto 3D Lab%3C/text%3E%3C/g%3E%3C/svg%3E");
+            background-repeat: repeat;
+        }
+
+        /* Tutto il contenuto sopra il layer neon, con superfici semi-trasparenti per lasciar brillare le scritte */
+        header, section, footer {
+            position: relative;
+            z-index: 1;
+        }
+
         .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
         /* Hero Section */
         header {
             padding: 64px 0 54px;
-            border-bottom: 1px solid #222630;
-            background: linear-gradient(180deg, rgba(6,7,9,0.75) 0%, rgba(6,7,9,0.92) 100%);
+            border-bottom: 1px solid rgba(255, 106, 26, 0.22);
+            background: rgba(5, 6, 8, 0.36);
         }
         .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center; }
         .brand-pill {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(255, 87, 34, 0.16);
-            border: 1px solid rgba(255, 87, 34, 0.45);
-            color: #ff7043;
+            background: rgba(255, 87, 34, 0.18);
+            border: 1px solid rgba(255, 122, 51, 0.65);
+            color: #ff944d;
             padding: 6px 15px;
             border-radius: 20px;
             font-size: 0.84rem;
@@ -51,14 +71,16 @@
             letter-spacing: 0.6px;
             margin-bottom: 18px;
             text-transform: uppercase;
+            text-shadow: 0 0 12px rgba(255, 106, 26, 0.65);
+            box-shadow: 0 0 18px rgba(255, 87, 34, 0.25);
         }
-        h1 { font-size: 2.55rem; margin-bottom: 18px; line-height: 1.15; }
-        .subtitle { color: var(--text-muted); font-size: 1.06rem; margin-bottom: 28px; }
+        h1 { font-size: 2.55rem; margin-bottom: 18px; line-height: 1.15; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85); }
+        .subtitle { color: var(--text-muted); font-size: 1.06rem; margin-bottom: 28px; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9); }
 
         /* Pulsanti 3D */
         .btn {
             display: inline-block;
-            background: linear-gradient(135deg, #ff6e40 0%, #ff5722 100%);
+            background: linear-gradient(135deg, #ff7a33 0%, #ff5722 100%);
             color: #fff;
             text-decoration: none;
             border: none;
@@ -67,10 +89,10 @@
             border-radius: 10px;
             font-weight: 700;
             font-size: 1rem;
-            box-shadow: 0 6px 0 #b83208, 0 12px 24px var(--primary-glow);
+            box-shadow: 0 6px 0 #b83208, 0 0 24px rgba(255, 106, 26, 0.55);
             transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
-        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 0 #b83208, 0 16px 30px var(--primary-glow); }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 0 #b83208, 0 0 32px rgba(255, 122, 51, 0.75); }
         .btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #b83208; }
 
         .btn-outline {
@@ -85,8 +107,9 @@
             transition: all 0.2s ease;
         }
         .btn-outline:hover, .btn-outline.active {
-            border-color: var(--primary);
-            background: rgba(255, 87, 34, 0.18);
+            border-color: var(--neon-bright);
+            background: rgba(255, 87, 34, 0.22);
+            box-shadow: 0 0 14px rgba(255, 106, 26, 0.35);
             color: #fff;
         }
 
@@ -105,19 +128,19 @@
             gap: 10px;
             text-decoration: none;
             color: #fff;
-            background: rgba(19, 22, 28, 0.96);
-            border: 1px solid #303746;
+            background: rgba(15, 18, 24, 0.86);
+            border: 1px solid rgba(255, 122, 51, 0.45);
             padding: 10px 18px;
             border-radius: 999px;
             font-weight: 700;
             font-size: 0.92rem;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65), 0 0 14px rgba(255, 87, 34, 0.2);
             transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
         .social-link:hover {
             transform: translateY(-3px);
-            border-color: var(--primary);
-            box-shadow: 0 12px 24px rgba(255, 87, 34, 0.2);
+            border-color: var(--neon-bright);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.75), 0 0 22px rgba(255, 106, 26, 0.45);
         }
 
         /* Animazioni 3D */
@@ -125,7 +148,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.8));
+            filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.85));
             animation: float3d 5s ease-in-out infinite;
         }
         @keyframes float3d {
@@ -150,31 +173,36 @@
         .monument-build { animation: printRise 7s ease-in-out infinite; }
         .nozzle-mover { animation: nozzleScan 3.5s ease-in-out infinite; }
 
-        section { padding: 62px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        section {
+            padding: 62px 0;
+            border-bottom: 1px solid rgba(255, 106, 26, 0.14);
+            background: rgba(5, 6, 8, 0.25);
+        }
         section:last-of-type { border-bottom: none; }
-        h2 { font-size: 1.85rem; margin-bottom: 12px; text-align: center; }
-        .section-sub { color: var(--text-muted); text-align: center; max-width: 680px; margin: 0 auto 36px; font-size: 1rem; }
+        h2 { font-size: 1.85rem; margin-bottom: 12px; text-align: center; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9); }
+        .section-sub { color: var(--text-muted); text-align: center; max-width: 680px; margin: 0 auto 36px; font-size: 1rem; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9); }
 
         /* Griglie e Card */
         .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
         .card {
-            background: rgba(19, 22, 28, 0.94);
+            background: var(--bg-card);
+            backdrop-filter: blur(4px);
             padding: 26px;
             border-radius: 16px;
             border: 1px solid var(--border);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7);
             transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
         .card:hover {
             transform: translateY(-5px);
-            border-color: var(--primary);
-            box-shadow: 0 18px 36px rgba(255, 87, 34, 0.18);
+            border-color: var(--neon-bright);
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.8), 0 0 22px rgba(255, 106, 26, 0.28);
         }
         .card h3 { color: #fff; margin-bottom: 10px; font-size: 1.22rem; }
         .card p { color: var(--text-muted); font-size: 0.94rem; }
         .printer-visual {
-            background: #0d1015;
-            border: 1px solid #262b36;
+            background: rgba(10, 13, 18, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 12px;
             padding: 16px;
             margin-bottom: 18px;
@@ -188,11 +216,11 @@
             font-weight: 700;
             padding: 3px 10px;
             border-radius: 6px;
-            background: rgba(59, 130, 246, 0.16);
+            background: rgba(59, 130, 246, 0.18);
             color: #93c5fd;
             margin-bottom: 12px;
         }
-        .tag.orange { background: rgba(255, 87, 34, 0.16); color: #ffab91; }
+        .tag.orange { background: rgba(255, 87, 34, 0.2); color: #ffb088; }
 
         /* Box Bobina Illustrata */
         .spool-showcase {
@@ -200,17 +228,18 @@
             grid-template-columns: 0.9fr 1.1fr;
             gap: 32px;
             align-items: center;
-            background: rgba(19, 22, 28, 0.94);
+            background: var(--bg-card);
+            backdrop-filter: blur(4px);
             border: 1px solid var(--border);
             border-radius: 18px;
             padding: 28px;
-            box-shadow: 0 16px 34px rgba(0,0,0,0.65);
+            box-shadow: 0 16px 34px rgba(0,0,0,0.72);
         }
         .spool-photo-box {
-            background: #0d1015;
+            background: rgba(10, 13, 18, 0.88);
             border-radius: 14px;
             padding: 20px;
-            border: 1px solid #282e3b;
+            border: 1px solid rgba(255, 255, 255, 0.08);
             text-align: center;
             display: flex;
             flex-direction: column;
@@ -221,11 +250,12 @@
 
         /* Box Animazione Monumenti */
         .printer-stage {
-            background: rgba(19, 22, 28, 0.95);
+            background: var(--bg-card);
+            backdrop-filter: blur(4px);
             border: 1px solid var(--border);
             border-radius: 18px;
             padding: 28px;
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72);
         }
         .monument-controls {
             display: flex;
@@ -238,7 +268,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: radial-gradient(circle at center, rgba(255, 87, 34, 0.1), transparent 65%);
+            background: radial-gradient(circle at center, rgba(255, 106, 26, 0.14), rgba(10, 13, 18, 0.72) 70%);
             border-radius: 14px;
             padding: 16px;
             min-height: 290px;
@@ -247,54 +277,57 @@
             text-align: center;
             margin-top: 12px;
             font-size: 0.92rem;
-            color: #ffab91;
+            color: #ffb088;
             font-weight: 600;
         }
 
         /* Tabella Parametri Estesa */
         .table-wrap {
-            background: rgba(19, 22, 28, 0.95);
+            background: var(--bg-card);
+            backdrop-filter: blur(4px);
             border-radius: 16px;
             border: 1px solid var(--border);
             overflow-x: auto;
-            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.7);
         }
         table { width: 100%; border-collapse: collapse; min-width: 640px; }
-        th, td { padding: 15px 18px; text-align: left; border-bottom: 1px solid #242934; }
-        th { background: #1c2029; color: var(--primary); font-weight: 700; font-size: 0.86rem; text-transform: uppercase; letter-spacing: 0.4px; }
+        th, td { padding: 15px 18px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+        th { background: rgba(26, 30, 40, 0.92); color: #ff8c3b; font-weight: 700; font-size: 0.86rem; text-transform: uppercase; letter-spacing: 0.4px; }
         td { color: var(--text-light); font-size: 0.93rem; }
         tr:last-child td { border-bottom: none; }
         .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
 
         /* Modulo Richiesta Progetto */
         .form-card {
-            background: rgba(19, 22, 28, 0.96);
-            border: 1px solid var(--primary);
+            background: var(--bg-card);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 122, 51, 0.65);
             border-radius: 20px;
             padding: 36px;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.78), 0 0 26px rgba(255, 87, 34, 0.16);
         }
         .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
         .form-group { margin-bottom: 18px; text-align: left; }
         label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 7px; color: #e5e7eb; }
         input, select, textarea {
             width: 100%;
-            background: #0b0d12;
+            background: rgba(10, 12, 17, 0.9);
             border: 1px solid #303644;
             color: #fff;
             padding: 12px 14px;
             border-radius: 10px;
             font-size: 0.95rem;
             outline: none;
-            transition: border-color 0.2s;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
-        input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+        input:focus, select:focus, textarea:focus { border-color: var(--neon-bright); box-shadow: 0 0 12px rgba(255, 106, 26, 0.3); }
         textarea { min-height: 115px; resize: vertical; }
         .form-status { margin-top: 14px; font-size: 0.92rem; font-weight: 600; color: #86efac; }
 
         /* CTA & Footer */
         .cta-box {
-            background: rgba(19, 22, 28, 0.95);
+            background: var(--bg-card);
+            backdrop-filter: blur(4px);
             padding: 42px 30px;
             border-radius: 20px;
             text-align: center;
@@ -306,8 +339,15 @@
             text-align: center;
             color: var(--text-muted);
             font-size: 0.85rem;
-            border-top: 1px solid #222630;
-            background: rgba(6, 7, 9, 0.9);
+            border-top: 1px solid rgba(255, 106, 26, 0.22);
+            background: rgba(5, 6, 8, 0.52);
+        }
+        .neon-footer-brand {
+            margin-bottom: 8px;
+            color: #ff8c3b;
+            font-weight: 800;
+            font-size: 1.05rem;
+            text-shadow: 0 0 14px rgba(255, 106, 26, 0.85);
         }
 
         @media (max-width: 840px) {
@@ -318,6 +358,7 @@
     </style>
 </head>
 <body>
+    <div class="neon-bg-layer" aria-hidden="true"></div>
 
     <header>
         <div class="container">
@@ -399,7 +440,6 @@
             <p class="section-sub">Controllo visivo dell'avvolgimento, regolarità delle spire e comportamento durante il caricamento nell'estrusore.</p>
             <div class="spool-showcase">
                 <div class="spool-photo-box">
-                    <!-- Illustrazione vettoriale 3D della bobina verde lime con filamento blu -->
                     <svg width="250" height="235" viewBox="0 0 260 245" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Bobina 3D verde lime con filamento blu">
                         <ellipse cx="130" cy="222" rx="85" ry="14" fill="rgba(0,0,0,0.6)"/>
                         <ellipse cx="122" cy="116" rx="86" ry="86" fill="#4d7c0f" stroke="#84cc16" stroke-width="3"/>
@@ -669,7 +709,7 @@
 
     <footer>
         <div class="container">
-            <p style="margin-bottom:8px; color:#ff7043; font-weight:700;">Roberto 3D Lab</p>
+            <p class="neon-footer-brand">Roberto 3D Lab</p>
             <p><strong>Trasparenza (Affiliate Disclosure):</strong> In qualità di partner affiliato Filamentor, ricevo una piccola commissione sugli acquisti idonei effettuati tramite i link presenti in questa pagina, senza alcun sovrapprezzo per l'acquirente.</p>
         </div>
     </footer>
