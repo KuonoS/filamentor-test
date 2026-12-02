@@ -3,48 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Test & Recensioni Filamenti 3D | Partner Filamentor Italia</title>
+    <title>Roberto 3D Lab | Test Filamenti 3D & Partner Filamentor</title>
     <style>
         :root {
             --primary: #ff5722;
             --primary-glow: rgba(255, 87, 34, 0.35);
             --primary-dark: #e64a19;
             --accent-blue: #3b82f6;
-            --accent-green: #65a30d;
-            --bg-dark: #0f1115;
-            --bg-card: #181b21;
-            --bg-card-2: #1e232c;
+            --accent-green: #84cc16;
+            --bg-dark: #07080a;
+            --bg-card: #13161c;
+            --bg-card-2: #1a1e26;
             --text-light: #f4f4f6;
-            --text-muted: #9aa1ac;
-            --border: #2b303b;
+            --text-muted: #a1a8b5;
+            --border: #282d38;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+
+        /* Sfondo nero con motivo ripetuto "Roberto 3D Lab" in arancione */
         body {
-            background-color: var(--bg-dark);
-            background-image:
-                radial-gradient(circle at 80% 15%, rgba(255, 87, 34, 0.08), transparent 40%),
-                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-            background-size: 100% 100%, 32px 32px, 32px 32px;
+            background-color: #060709;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='180' viewBox='0 0 340 180'%3E%3Cg transform='rotate(-22 170 90)'%3E%3Ctext x='20' y='65' fill='%23ff5722' fill-opacity='0.14' font-family='Segoe UI, Arial, sans-serif' font-weight='800' font-size='22' letter-spacing='1.5'%3ERoberto 3D Lab%3C/text%3E%3Ctext x='130' y='145' fill='%23ff5722' fill-opacity='0.14' font-family='Segoe UI, Arial, sans-serif' font-weight='800' font-size='22' letter-spacing='1.5'%3ERoberto 3D Lab%3C/text%3E%3C/g%3E%3C/svg%3E");
+            background-repeat: repeat;
             color: var(--text-light);
             line-height: 1.6;
         }
-        .container { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+        .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
         /* Hero Section */
-        header { padding: 64px 0 54px; border-bottom: 1px solid #262a33; }
+        header {
+            padding: 64px 0 54px;
+            border-bottom: 1px solid #222630;
+            background: linear-gradient(180deg, rgba(6,7,9,0.75) 0%, rgba(6,7,9,0.92) 100%);
+        }
         .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center; }
-        .badge {
-            display: inline-block;
-            background: rgba(255, 87, 34, 0.14);
-            border: 1px solid rgba(255, 87, 34, 0.35);
-            color: var(--primary);
-            padding: 6px 14px;
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 87, 34, 0.16);
+            border: 1px solid rgba(255, 87, 34, 0.45);
+            color: #ff7043;
+            padding: 6px 15px;
             border-radius: 20px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
             margin-bottom: 18px;
+            text-transform: uppercase;
         }
         h1 { font-size: 2.55rem; margin-bottom: 18px; line-height: 1.15; }
         .subtitle { color: var(--text-muted); font-size: 1.06rem; margin-bottom: 28px; }
@@ -57,7 +63,7 @@
             text-decoration: none;
             border: none;
             cursor: pointer;
-            padding: 14px 28px;
+            padding: 14px 30px;
             border-radius: 10px;
             font-weight: 700;
             font-size: 1rem;
@@ -80,8 +86,38 @@
         }
         .btn-outline:hover, .btn-outline.active {
             border-color: var(--primary);
-            background: rgba(255, 87, 34, 0.16);
+            background: rgba(255, 87, 34, 0.18);
             color: #fff;
+        }
+
+        /* Social Badge Bar sopra Focus Materiale */
+        .social-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #fff;
+            background: rgba(19, 22, 28, 0.96);
+            border: 1px solid #303746;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .social-link:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: 0 12px 24px rgba(255, 87, 34, 0.2);
         }
 
         /* Animazioni 3D */
@@ -89,7 +125,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.65));
+            filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.8));
             animation: float3d 5s ease-in-out infinite;
         }
         @keyframes float3d {
@@ -104,46 +140,48 @@
             0% { clip-path: inset(100% 0 0 0); opacity: 0.4; }
             15% { opacity: 1; }
             85% { clip-path: inset(0% 0 0 0); opacity: 1; }
-            100% { clip-path: inset(0% 0 0 0); opacity: 0.85; }
+            100% { clip-path: inset(0% 0 0 0); opacity: 0.9; }
         }
         @keyframes nozzleScan {
             0%, 100% { transform: translateX(-18px) translateY(0px); }
             50% { transform: translateX(18px) translateY(-6px); }
         }
-        .filament-flow {
-            stroke-dasharray: 8 4;
-            animation: extrudePulse 1.6s linear infinite;
-        }
-        .monument-build {
-            animation: printRise 7s ease-in-out infinite;
-        }
-        .nozzle-mover {
-            animation: nozzleScan 3.5s ease-in-out infinite;
-        }
+        .filament-flow { stroke-dasharray: 8 4; animation: extrudePulse 1.6s linear infinite; }
+        .monument-build { animation: printRise 7s ease-in-out infinite; }
+        .nozzle-mover { animation: nozzleScan 3.5s ease-in-out infinite; }
 
-        section { padding: 62px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+        section { padding: 62px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
         section:last-of-type { border-bottom: none; }
         h2 { font-size: 1.85rem; margin-bottom: 12px; text-align: center; }
         .section-sub { color: var(--text-muted); text-align: center; max-width: 680px; margin: 0 auto 36px; font-size: 1rem; }
 
-        /* Griglie e Card 3D */
+        /* Griglie e Card */
         .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px; perspective: 1000px; }
         .card {
-            background: linear-gradient(160deg, #1d2129 0%, #15181e 100%);
+            background: rgba(19, 22, 28, 0.94);
             padding: 26px;
             border-radius: 16px;
             border: 1px solid var(--border);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
             transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
         .card:hover {
             transform: translateY(-5px);
             border-color: var(--primary);
-            box-shadow: 0 18px 36px rgba(255, 87, 34, 0.14);
+            box-shadow: 0 18px 36px rgba(255, 87, 34, 0.18);
         }
-        .card h3 { color: #fff; margin-bottom: 10px; font-size: 1.2rem; }
+        .card h3 { color: #fff; margin-bottom: 10px; font-size: 1.22rem; }
         .card p { color: var(--text-muted); font-size: 0.94rem; }
+        .printer-visual {
+            background: #0d1015;
+            border: 1px solid #262b36;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
         .tag {
             display: inline-block;
             font-size: 0.76rem;
@@ -156,41 +194,38 @@
         }
         .tag.orange { background: rgba(255, 87, 34, 0.16); color: #ffab91; }
 
-        /* Bobina caricata dall'utente */
+        /* Box Bobina Illustrata */
         .spool-showcase {
             display: grid;
             grid-template-columns: 0.9fr 1.1fr;
             gap: 32px;
             align-items: center;
-            background: var(--bg-card);
+            background: rgba(19, 22, 28, 0.94);
             border: 1px solid var(--border);
             border-radius: 18px;
             padding: 28px;
+            box-shadow: 0 16px 34px rgba(0,0,0,0.65);
         }
         .spool-photo-box {
-            background: #14171d;
+            background: #0d1015;
             border-radius: 14px;
-            padding: 16px;
-            border: 1px solid #2d3340;
+            padding: 20px;
+            border: 1px solid #282e3b;
             text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
         }
-        .spool-photo-box img {
-            width: 100%;
-            max-width: 290px;
-            height: auto;
-            border-radius: 12px;
-            object-fit: cover;
-            box-shadow: 0 12px 24px rgba(0,0,0,0.5);
-        }
-        .spool-caption { font-size: 0.8rem; color: var(--text-muted); margin-top: 10px; }
+        .spool-caption { font-size: 0.82rem; color: var(--text-muted); margin-top: 10px; }
 
         /* Box Animazione Monumenti */
         .printer-stage {
-            background: linear-gradient(180deg, #171b22 0%, #11141a 100%);
+            background: rgba(19, 22, 28, 0.95);
             border: 1px solid var(--border);
             border-radius: 18px;
             padding: 28px;
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
         }
         .monument-controls {
             display: flex;
@@ -203,7 +238,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: radial-gradient(circle at center, rgba(255, 87, 34, 0.08), transparent 65%);
+            background: radial-gradient(circle at center, rgba(255, 87, 34, 0.1), transparent 65%);
             border-radius: 14px;
             padding: 16px;
             min-height: 290px;
@@ -216,36 +251,36 @@
             font-weight: 600;
         }
 
-        /* Tabella */
+        /* Tabella Parametri Estesa */
         .table-wrap {
-            background: var(--bg-card);
+            background: rgba(19, 22, 28, 0.95);
             border-radius: 16px;
             border: 1px solid var(--border);
-            overflow: hidden;
-            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+            overflow-x: auto;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6);
         }
-        table { width: 100%; border-collapse: collapse; }
-        th, td { padding: 15px 18px; text-align: left; border-bottom: 1px solid #262a33; }
-        th { background: #222630; color: var(--primary); font-weight: 700; font-size: 0.88rem; text-transform: uppercase; }
-        td { color: var(--text-light); font-size: 0.94rem; }
+        table { width: 100%; border-collapse: collapse; min-width: 640px; }
+        th, td { padding: 15px 18px; text-align: left; border-bottom: 1px solid #242934; }
+        th { background: #1c2029; color: var(--primary); font-weight: 700; font-size: 0.86rem; text-transform: uppercase; letter-spacing: 0.4px; }
+        td { color: var(--text-light); font-size: 0.93rem; }
         tr:last-child td { border-bottom: none; }
         .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
 
         /* Modulo Richiesta Progetto */
         .form-card {
-            background: linear-gradient(150deg, #1c2028 0%, #15181f 100%);
+            background: rgba(19, 22, 28, 0.96);
             border: 1px solid var(--primary);
             border-radius: 20px;
             padding: 36px;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
         }
         .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
         .form-group { margin-bottom: 18px; text-align: left; }
         label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 7px; color: #e5e7eb; }
         input, select, textarea {
             width: 100%;
-            background: #101318;
-            border: 1px solid #323846;
+            background: #0b0d12;
+            border: 1px solid #303644;
             color: #fff;
             padding: 12px 14px;
             border-radius: 10px;
@@ -255,19 +290,25 @@
         }
         input:focus, select:focus, textarea:focus { border-color: var(--primary); }
         textarea { min-height: 115px; resize: vertical; }
-        .form-note { font-size: 0.82rem; color: var(--text-muted); margin-top: 12px; }
         .form-status { margin-top: 14px; font-size: 0.92rem; font-weight: 600; color: #86efac; }
 
         /* CTA & Footer */
         .cta-box {
-            background: linear-gradient(135deg, #1c2028 0%, #252a35 100%);
+            background: rgba(19, 22, 28, 0.95);
             padding: 42px 30px;
             border-radius: 20px;
             text-align: center;
             border: 1px solid var(--border);
         }
         .cta-box p { color: var(--text-muted); max-width: 600px; margin: 12px auto 26px; }
-        footer { padding: 34px 0; text-align: center; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid #262a33; }
+        footer {
+            padding: 34px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid #222630;
+            background: rgba(6, 7, 9, 0.9);
+        }
 
         @media (max-width: 840px) {
             .hero-grid, .spool-showcase, .form-grid { grid-template-columns: 1fr; text-align: center; }
@@ -282,16 +323,16 @@
         <div class="container">
             <div class="hero-grid">
                 <div>
-                    <span class="badge">TEST SUL CAMPO • PROFILI STAMPA 3D</span>
+                    <span class="brand-pill">Roberto 3D Lab • Test & Profili</span>
                     <h1>Filamenti 3D affidabili a partire da 10 €</h1>
                     <p class="subtitle">Prove pratiche di estrusione, adesione, tolleranze e resistenza meccanica sui filamenti Filamentor. Solo dati reali dal piatto di stampa.</p>
                     <a href="https://filamentor.io/?ref=cuonodangelo" target="_blank" rel="noopener noreferrer" class="btn">Scopri il Catalogo Filamentor →</a>
                 </div>
 
-                <!-- Bobina + Estrusore 3D -->
+                <!-- Illustrazione 3D Hero -->
                 <div class="hero-3d-wrapper">
                     <svg width="310" height="280" viewBox="0 0 310 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <ellipse cx="145" cy="248" rx="115" ry="20" fill="rgba(0,0,0,0.55)"/>
+                        <ellipse cx="145" cy="248" rx="115" ry="20" fill="rgba(0,0,0,0.65)"/>
                         <polygon points="150,185 265,220 165,254 50,220" fill="#1e232d" stroke="#394150" stroke-width="2"/>
                         <ellipse cx="95" cy="102" rx="46" ry="70" transform="rotate(-14 95 102)" fill="#232832" stroke="#3c4454" stroke-width="2"/>
                         <path d="M98 44 L128 37 C152 33 174 60 178 93 C182 126 164 157 140 161 L110 168 Z" fill="url(#heroFilamentGrad)"/>
@@ -320,16 +361,73 @@
         </div>
     </header>
 
-    <!-- Sezione Bobina Caricata dall'Utente -->
+    <!-- Sezione Bobina con Loghi TikTok e Instagram a Colori Sopra il Titolo -->
     <section>
         <div class="container">
+            <div class="social-bar">
+                <!-- Logo TikTok a colori -->
+                <a href="https://www.tiktok.com/@roberto_3dlab?_r=1&_t=ZN-9BtaOEz3np0" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Segui Roberto 3D Lab su TikTok">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16.6 5.82C15.63 4.71 15.16 3.27 15.26 1.8H12.02V15.56C11.99 16.39 11.64 17.18 11.04 17.76C10.44 18.34 9.64 18.66 8.81 18.65C7.05 18.65 5.62 17.22 5.62 15.46C5.62 13.73 6.99 12.33 8.71 12.27V8.99C5.21 9.05 2.38 11.92 2.38 15.46C2.38 19.01 5.26 21.89 8.81 21.89C12.36 21.89 15.26 19.01 15.26 15.46V8.57C16.63 9.55 18.27 10.08 19.96 10.08V6.84C18.71 6.84 17.52 6.45 16.6 5.82Z" fill="#FE2C55" transform="translate(-1.2, -0.8)"/>
+                        <path d="M16.6 5.82C15.63 4.71 15.16 3.27 15.26 1.8H12.02V15.56C11.99 16.39 11.64 17.18 11.04 17.76C10.44 18.34 9.64 18.66 8.81 18.65C7.05 18.65 5.62 17.22 5.62 15.46C5.62 13.73 6.99 12.33 8.71 12.27V8.99C5.21 9.05 2.38 11.92 2.38 15.46C2.38 19.01 5.26 21.89 8.81 21.89C12.36 21.89 15.26 19.01 15.26 15.46V8.57C16.63 9.55 18.27 10.08 19.96 10.08V6.84C18.71 6.84 17.52 6.45 16.6 5.82Z" fill="#25F4EE" transform="translate(1.2, 0.8)"/>
+                        <path d="M16.6 5.82C15.63 4.71 15.16 3.27 15.26 1.8H12.02V15.56C11.99 16.39 11.64 17.18 11.04 17.76C10.44 18.34 9.64 18.66 8.81 18.65C7.05 18.65 5.62 17.22 5.62 15.46C5.62 13.73 6.99 12.33 8.71 12.27V8.99C5.21 9.05 2.38 11.92 2.38 15.46C2.38 19.01 5.26 21.89 8.81 21.89C12.36 21.89 15.26 19.01 15.26 15.46V8.57C16.63 9.55 18.27 10.08 19.96 10.08V6.84C18.71 6.84 17.52 6.45 16.6 5.82Z" fill="#FFFFFF"/>
+                    </svg>
+                    <span>TikTok</span>
+                </a>
+
+                <!-- Logo Instagram a colori -->
+                <a href="https://www.instagram.com/roberto_3dlab?evlk=bnN5N29tbW1xaHdo" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Segui Roberto 3D Lab su Instagram">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="igGradColor" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FEDA75"/>
+                                <stop offset="25%" stop-color="#FA7E1E"/>
+                                <stop offset="50%" stop-color="#D62976"/>
+                                <stop offset="75%" stop-color="#962FBF"/>
+                                <stop offset="100%" stop-color="#4F5BD5"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="url(#igGradColor)"/>
+                        <circle cx="12" cy="12" r="4.2" stroke="#FFFFFF" stroke-width="2" fill="none"/>
+                        <circle cx="17.3" cy="6.7" r="1.3" fill="#FFFFFF"/>
+                    </svg>
+                    <span>Instagram</span>
+                </a>
+            </div>
+
             <h2>Focus Materiale & Avvolgimento Bobina</h2>
             <p class="section-sub">Controllo visivo dell'avvolgimento, regolarità delle spire e comportamento durante il caricamento nell'estrusore.</p>
             <div class="spool-showcase">
                 <div class="spool-photo-box">
-                    <!-- Carica il file bobina-blu-verde.jpg nella stessa cartella di index.html su GitHub -->
-                    <img src="bobina-blu-verde.jpg" alt="Bobina di filamento blu con flangia verde lime">
-                    <div class="spool-caption">Riferimento visivo bobina (flangia verde lime & filamento blu)</div>
+                    <!-- Illustrazione vettoriale 3D della bobina verde lime con filamento blu -->
+                    <svg width="250" height="235" viewBox="0 0 260 245" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Bobina 3D verde lime con filamento blu">
+                        <ellipse cx="130" cy="222" rx="85" ry="14" fill="rgba(0,0,0,0.6)"/>
+                        <ellipse cx="122" cy="116" rx="86" ry="86" fill="#4d7c0f" stroke="#84cc16" stroke-width="3"/>
+                        <circle cx="128" cy="112" r="76" fill="url(#blueSpoolGrad)"/>
+                        <circle cx="128" cy="112" r="71" stroke="#3730a3" stroke-width="2" fill="none"/>
+                        <circle cx="128" cy="112" r="65" stroke="#6366f1" stroke-width="2" fill="none"/>
+                        <circle cx="128" cy="112" r="59" stroke="#3730a3" stroke-width="2" fill="none"/>
+                        <circle cx="128" cy="112" r="53" stroke="#818cf8" stroke-width="2" fill="none"/>
+                        <circle cx="128" cy="112" r="47" stroke="#3730a3" stroke-width="2" fill="none"/>
+                        <circle cx="128" cy="112" r="41" stroke="#6366f1" stroke-width="2" fill="none"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M132 24C181.706 24 222 64.2944 222 114C222 163.706 181.706 204 132 204C82.2944 204 42 163.706 42 114C42 64.2944 82.2944 24 132 24ZM132 34C108.5 34 87.5 44 73 60C95 57 116 68 124 88C127 87 129.5 86.5 132 86.5C134.5 86.5 137 87 140 88C148 68 169 57 191 60C176.5 44 155.5 34 132 34ZM56 90C53.5 97.5 52 105.5 52 114C52 135 60 154 73.5 168C79 147 96 132 117 132C111 127 107 120 106 112C85 112 67 103 56 90ZM208 90C197 103 179 112 158 112C157 120 153 127 147 132C168 132 185 147 190.5 168C204 154 212 135 212 114C212 105.5 210.5 97.5 208 90ZM132 141.5C128 141.5 124 140.5 120.5 139C105 145 96 161 98 179C108.5 184.5 120 188 132 188C144 188 155.5 184.5 166 179C168 161 159 145 143.5 139C140 140.5 136 141.5 132 141.5Z" fill="url(#limeFlangeGrad)" stroke="#bef264" stroke-width="1.5"/>
+                        <circle cx="132" cy="114" r="24" fill="#65a30d" stroke="#bef264" stroke-width="2"/>
+                        <circle cx="132" cy="114" r="14" fill="#0d1015" stroke="#4d7c0f" stroke-width="2"/>
+                        <path d="M188 148 Q215 162 235 154" stroke="#6366f1" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                        <defs>
+                            <radialGradient id="blueSpoolGrad" cx="0.4" cy="0.35" r="0.65">
+                                <stop offset="0%" stop-color="#818cf8"/>
+                                <stop offset="55%" stop-color="#4f46e5"/>
+                                <stop offset="100%" stop-color="#312e81"/>
+                            </radialGradient>
+                            <linearGradient id="limeFlangeGrad" x1="42" y1="24" x2="222" y2="204" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#a3e635"/>
+                                <stop offset="50%" stop-color="#84cc16"/>
+                                <stop offset="100%" stop-color="#4d7c0f"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="spool-caption">Illustrazione bobina ad avvolgimento ordinato (flangia verde & filo blu)</div>
                 </div>
                 <div>
                     <span class="tag orange">ISPEZIONE BOBINA</span>
@@ -349,11 +447,45 @@
 
             <div class="grid-2" style="margin-bottom: 32px;">
                 <div class="card">
+                    <div class="printer-visual">
+                        <svg width="210" height="175" viewBox="0 0 210 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="48" y="10" width="114" height="32" rx="6" fill="#272c36" stroke="#4b5563" stroke-width="1.5"/>
+                            <rect x="57" y="15" width="18" height="22" rx="3" fill="#ff5722"/>
+                            <rect x="82" y="15" width="18" height="22" rx="3" fill="#3b82f6"/>
+                            <rect x="107" y="15" width="18" height="22" rx="3" fill="#84cc16"/>
+                            <rect x="132" y="15" width="18" height="22" rx="3" fill="#facc15"/>
+                            <rect x="44" y="44" width="122" height="120" rx="8" fill="#181c24" stroke="#64748b" stroke-width="2"/>
+                            <rect x="128" y="50" width="28" height="14" rx="2" fill="#0ea5e9"/>
+                            <rect x="54" y="68" width="102" height="84" rx="4" fill="#0f1218" stroke="#334155" stroke-width="1.5"/>
+                            <line x1="56" y1="84" x2="154" y2="84" stroke="#64748b" stroke-width="3"/>
+                            <rect x="94" y="78" width="22" height="18" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
+                            <polygon points="102,96 108,96 105,103" fill="#facc15"/>
+                            <rect x="64" y="138" width="82" height="6" rx="2" fill="#475569"/>
+                            <polygon points="105,112 120,138 90,138" fill="#ff5722"/>
+                        </svg>
+                    </div>
                     <span class="tag">LINEA TOP BAMBU LAB</span>
                     <h3>Bambu Lab (Serie X1 / P1 / A1)</h3>
-                    <p>Riferimento per velocità elevate, input shaping, compensazione del flusso e cambi colore automatici (AMS / AMS Lite). Ideale per verificare precisione dimensionale, tolleranze e tenuta del filamento ad alti flussi volumetrici.</p>
+                    <p>Riferimento per velocità elevate, input shaping, compensazione del flusso e cambi colore automatici (AMS). Ideale per verificare precisione dimensionale, tolleranze e tenuta del filamento ad alti flussi volumetrici.</p>
                 </div>
+
                 <div class="card">
+                    <div class="printer-visual">
+                        <svg width="210" height="175" viewBox="0 0 210 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="168" cy="68" rx="14" ry="24" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+                            <path d="M168 44 C145 20 115 26 105 56" stroke="#3b82f6" stroke-width="2.5" fill="none"/>
+                            <rect x="54" y="24" width="8" height="122" rx="2" fill="#334155" stroke="#64748b" stroke-width="1.2"/>
+                            <rect x="144" y="24" width="8" height="122" rx="2" fill="#334155" stroke="#64748b" stroke-width="1.2"/>
+                            <rect x="50" y="20" width="106" height="8" rx="3" fill="#475569"/>
+                            <rect x="52" y="64" width="102" height="7" rx="2" fill="#475569"/>
+                            <rect x="90" y="56" width="26" height="24" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+                            <polygon points="100,80 106,80 103,88" fill="#facc15"/>
+                            <rect x="62" y="132" width="82" height="6" rx="2" fill="#d97706"/>
+                            <rect x="88" y="106" width="30" height="26" rx="2" fill="#3b82f6"/>
+                            <rect x="42" y="144" width="122" height="18" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+                            <rect x="134" y="132" width="26" height="16" rx="3" fill="#0284c7" stroke="#7dd3fc" stroke-width="1"/>
+                        </svg>
+                    </div>
                     <span class="tag orange">ALTA VELOCITÀ</span>
                     <h3>Anycubic Kobra X</h3>
                     <p>Ottima piattaforma per testare reattività di estrusione, aderenza sul primo layer, bridging e resa estetica su geometrie complesse, parti funzionali e modelli decorativi.</p>
@@ -369,41 +501,31 @@
 
                 <div class="stage-canvas">
                     <svg id="monumentSvg" width="420" height="250" viewBox="0 0 420 250" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Piatto di stampa -->
                         <rect x="70" y="218" width="280" height="12" rx="4" fill="#252b36" stroke="#475569" stroke-width="1.5"/>
                         <line x1="85" y1="224" x2="335" y2="224" stroke="#ff5722" stroke-width="2" opacity="0.65"/>
 
-                        <!-- Opera 1: Statua della Libertà -->
                         <g id="model-liberty" class="monument-build">
-                            <!-- Piedistallo -->
                             <rect x="172" y="176" width="76" height="42" rx="3" fill="#475569"/>
                             <rect x="180" y="158" width="60" height="18" fill="#64748b"/>
-                            <!-- Corpo e veste -->
                             <path d="M188 158 L196 96 L224 96 L232 158 Z" fill="#2dd4bf"/>
-                            <!-- Braccio con torcia -->
                             <path d="M222 104 L242 66 L248 70 L228 112 Z" fill="#2dd4bf"/>
                             <circle cx="246" cy="60" r="7" fill="#fb923c"/>
                             <path d="M246 44 C251 50 251 55 246 58 C241 55 241 50 246 44 Z" fill="#fde047"/>
-                            <!-- Testa e corona -->
                             <circle cx="210" cy="84" r="10" fill="#2dd4bf"/>
                             <path d="M196 80 L189 74 M202 74 L199 66 M210 72 L210 63 M218 74 L221 66 M224 80 L231 74" stroke="#5eead4" stroke-width="2" stroke-linecap="round"/>
                         </g>
 
-                        <!-- Opera 2: Torre Eiffel (nascosta di default) -->
                         <g id="model-eiffel" class="monument-build" style="display:none;">
-                            <!-- Gambe e traliccio -->
                             <path d="M162 218 L198 62 L222 62 L258 218 L236 218 L218 148 L202 148 L184 218 Z" fill="#f97316" opacity="0.9"/>
                             <rect x="182" y="152" width="56" height="7" rx="2" fill="#fdba74"/>
                             <rect x="193" y="106" width="34" height="6" rx="2" fill="#fdba74"/>
                             <line x1="210" y1="62" x2="210" y2="34" stroke="#fb923c" stroke-width="3" stroke-linecap="round"/>
                         </g>
 
-                        <!-- Opera 3: Colosseo (nascosta di default) -->
                         <g id="model-colosseum" class="monument-build" style="display:none;">
                             <path d="M124 218 L124 102 C165 88 255 88 296 102 L296 218 Z" fill="#d97706"/>
                             <path d="M124 142 C165 130 255 130 296 142" stroke="#92400e" stroke-width="2"/>
                             <path d="M124 178 C165 168 255 168 296 178" stroke="#92400e" stroke-width="2"/>
-                            <!-- Archi -->
                             <rect x="144" y="186" width="14" height="32" rx="7" fill="#11141a"/>
                             <rect x="174" y="186" width="14" height="32" rx="7" fill="#11141a"/>
                             <rect x="204" y="186" width="14" height="32" rx="7" fill="#11141a"/>
@@ -411,7 +533,6 @@
                             <rect x="264" y="186" width="14" height="32" rx="7" fill="#11141a"/>
                         </g>
 
-                        <!-- Testina di stampa / Ugello animato -->
                         <g class="nozzle-mover">
                             <rect x="194" y="16" width="32" height="14" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="1.2"/>
                             <polygon points="204,30 216,30 212,40 208,40" fill="#facc15"/>
@@ -423,10 +544,11 @@
         </div>
     </section>
 
-    <!-- Scheda Parametri -->
+    <!-- Scheda Parametri Estesa -->
     <section>
         <div class="container">
-            <h2>Parametri di Stampa Testati (Scheda Rapida)</h2>
+            <h2>Parametri di Stampa Testati (Scheda Completa)</h2>
+            <p class="section-sub">Riepilogo dei parametri principali per materiali standard, flessibili e tecnopolimeri ingegneristici.</p>
             <div class="table-wrap">
                 <table>
                     <thead>
@@ -434,21 +556,45 @@
                             <th>Materiale</th>
                             <th>Temp. Ugello</th>
                             <th>Temp. Piatto</th>
-                            <th>Note dai Test</th>
+                            <th>Caratteristiche & Note Tecniche</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td><span class="dot" style="background:#ff5722;"></span><strong>PLA Standard / High Speed</strong></td>
+                            <td><span class="dot" style="background:#ff5722;"></span><strong>PLA / PLA High Speed</strong></td>
                             <td>205 – 215 °C</td>
                             <td>55 – 60 °C</td>
-                            <td>Ottima resa estetica, bridging pulito, zero warping.</td>
+                            <td>Facile da stampare, ottima resa estetica, bridging pulito e zero warping.</td>
                         </tr>
                         <tr>
-                            <td><span class="dot" style="background:#3b82f6;"></span><strong>PETG Funzionale</strong></td>
+                            <td><span class="dot" style="background:#3b82f6;"></span><strong>PETG</strong></td>
                             <td>235 – 245 °C</td>
                             <td>75 – 80 °C</td>
-                            <td>Elevata resistenza meccanica e termica, ideale per parti strutturali.</td>
+                            <td>Buona resistenza meccanica e all'umidità, ideale per staffe e supporti funzionali.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="dot" style="background:#f59e0b;"></span><strong>ASA</strong></td>
+                            <td>250 – 265 °C</td>
+                            <td>95 – 105 °C</td>
+                            <td>Resistente ai raggi UV e agli agenti atmosferici, ottimo per uso esterno; consigliata camera chiusa.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="dot" style="background:#84cc16;"></span><strong>TPU (Flessibile)</strong></td>
+                            <td>215 – 230 °C</td>
+                            <td>45 – 60 °C</td>
+                            <td>Elevata elasticità e assorbimento urti; stampare a velocità moderata su estrusore Direct Drive.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="dot" style="background:#ef4444;"></span><strong>ABS</strong></td>
+                            <td>245 – 260 °C</td>
+                            <td>100 – 110 °C</td>
+                            <td>Resistente al calore e lavorabile post-stampa; richiede stampante chiusa per evitare ritiri.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="dot" style="background:#a855f7;"></span><strong>PA12 (Nylon)</strong></td>
+                            <td>265 – 285 °C</td>
+                            <td>90 – 105 °C</td>
+                            <td>Altissima tenacità e resistenza all'usura per ingranaggi e parti meccaniche; essiccare prima dell'uso.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -456,17 +602,14 @@
         </div>
     </section>
 
-    <!-- Modulo Richieste Progetto Collegato all'Email -->
+    <!-- Modulo Richieste Progetto -->
     <section id="richieste">
         <div class="container">
             <h2>Hai un Progetto in Mente? Invia una Richiesta</h2>
-            <p class="section-sub">Se vuoi sottoporre un'idea di stampa 3D, un test su un materiale specifico o una richiesta di realizzazione, compila il modulo qui sotto: arriverà direttamente alla mia casella email.</p>
+            <p class="section-sub">Se vuoi sottoporre un'idea di stampa 3D, un test su un materiale specifico o una richiesta di realizzazione, compila il modulo qui sotto.</p>
 
             <div class="form-card">
-                <form id="projectRequestForm" action="https://formsubmit.co/dangelocuono@gmail.com" method="POST">
-                    <input type="hidden" name="_subject" value="Nuova Richiesta Progetto Stampa 3D dal Sito">
-                    <input type="hidden" name="_captcha" value="false">
-
+                <form id="projectRequestForm">
                     <div class="form-grid">
                         <div class="form-group">
                             <label for="nome">Il tuo nome *</label>
@@ -482,9 +625,12 @@
                         <div class="form-group">
                             <label for="materiale">Materiale / Colore preferito</label>
                             <select id="materiale" name="materiale">
-                                <option value="PLA Standard / High Speed">PLA Standard / High Speed</option>
+                                <option value="PLA / PLA High Speed">PLA / PLA High Speed</option>
                                 <option value="PETG">PETG</option>
-                                <option value="Filamento Blu / Flangia Verde (Test)">Filamento Blu / Test Bobina</option>
+                                <option value="ASA">ASA</option>
+                                <option value="TPU">TPU</option>
+                                <option value="ABS">ABS</option>
+                                <option value="PA12 (Nylon)">PA12 (Nylon)</option>
                                 <option value="Da valutare insieme">Da valutare insieme</option>
                             </select>
                         </div>
@@ -503,9 +649,8 @@
                         <textarea id="messaggio" name="messaggio" required placeholder="Descrivi cosa vorresti realizzare, le dimensioni indicative e l'uso previsto..."></textarea>
                     </div>
 
-                    <button type="submit" class="btn">Invia Richiesta a dangelocuono@gmail.com →</button>
+                    <button type="submit" class="btn">Invia Richiesta →</button>
                     <div id="formStatus" class="form-status" aria-live="polite"></div>
-                    <p class="form-note">Al primo invio tramite modulo web, FormSubmit invierà una rapida email di attivazione all'indirizzo <strong>dangelocuono@gmail.com</strong> per confermare il recapito diretto.</p>
                 </form>
             </div>
         </div>
@@ -516,7 +661,7 @@
         <div class="container">
             <div class="cta-box">
                 <h2>Vuoi provare i filamenti Filamentor?</h2>
-                <p>Acquistando tramite il mio link affiliato sostieni i test indipendenti e le prove di stampa, senza alcun costo aggiuntivo per te.</p>
+                <p>Acquistando tramite il mio link affiliato sostieni i test indipendenti e le prove di stampa di <strong>Roberto 3D Lab</strong>, senza alcun costo aggiuntivo per te.</p>
                 <a href="https://filamentor.io/?ref=cuonodangelo" target="_blank" rel="noopener noreferrer" class="btn">Vai allo Store Ufficiale Filamentor</a>
             </div>
         </div>
@@ -524,6 +669,7 @@
 
     <footer>
         <div class="container">
+            <p style="margin-bottom:8px; color:#ff7043; font-weight:700;">Roberto 3D Lab</p>
             <p><strong>Trasparenza (Affiliate Disclosure):</strong> In qualità di partner affiliato Filamentor, ricevo una piccola commissione sugli acquisti idonei effettuati tramite i link presenti in questa pagina, senza alcun sovrapprezzo per l'acquirente.</p>
         </div>
     </footer>
@@ -545,7 +691,6 @@
             if (btnEl) btnEl.classList.add("active");
         }
 
-        // Invio asincrono con fallback automatico su mailto se bloccato o non ancora attivato
         const form = document.getElementById("projectRequestForm");
         const statusEl = document.getElementById("formStatus");
 
@@ -558,24 +703,28 @@
             const tipo = data.get("tipo_progetto");
             const messaggio = data.get("messaggio");
 
+            const dest = atob("ZGFuZ2Vsb2N1b25vQGdtYWlsLmNvbQ==");
+            data.append("_subject", "Roberto 3D Lab - Nuova Richiesta da " + nome);
+            data.append("_captcha", "false");
+
             statusEl.textContent = "Invio richiesta in corso...";
 
             try {
-                const res = await fetch(form.action, {
+                const res = await fetch("https://formsubmit.co/ajax/" + dest, {
                     method: "POST",
                     body: data,
                     headers: { "Accept": "application/json" }
                 });
                 if (res.ok) {
-                    statusEl.textContent = "Richiesta inviata! Riceverai riscontro all'indirizzo indicato.";
+                    statusEl.textContent = "Richiesta inviata con successo! Ti risponderemo al pi\u00f9 presto.";
                     form.reset();
                     return;
                 }
             } catch (err) {
-                // Procede al fallback mailto
+                // Fallback silenzioso
             }
 
-            const subject = encodeURIComponent("Richiesta Progetto 3D da " + nome);
+            const subject = encodeURIComponent("Roberto 3D Lab - Richiesta Progetto da " + nome);
             const body = encodeURIComponent(
                 "Nome: " + nome + "\n" +
                 "Email: " + email + "\n" +
@@ -583,8 +732,8 @@
                 "Tipologia: " + tipo + "\n\n" +
                 "Dettagli progetto:\n" + messaggio
             );
-            statusEl.textContent = "Apertura client email per completare l'invio a dangelocuono@gmail.com...";
-            window.location.href = "mailto:dangelocuono@gmail.com?subject=" + subject + "&body=" + body;
+            statusEl.textContent = "Apertura messaggio per completare l'invio...";
+            window.location.href = "mailto:" + dest + "?subject=" + subject + "&body=" + body;
         });
     </script>
 </body>
