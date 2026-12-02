@@ -7,101 +7,516 @@
     <style>
         :root {
             --primary: #ff5722;
+            --primary-glow: rgba(255, 87, 34, 0.35);
             --primary-dark: #e64a19;
-            --bg-dark: #121417;
-            --bg-card: #1c1f24;
+            --accent-blue: #3b82f6;
+            --accent-green: #65a30d;
+            --bg-dark: #0f1115;
+            --bg-card: #181b21;
+            --bg-card-2: #1e232c;
             --text-light: #f4f4f6;
-            --text-muted: #a0a6b1;
+            --text-muted: #9aa1ac;
+            --border: #2b303b;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-        body { background-color: var(--bg-dark); color: var(--text-light); line-height: 1.6; }
-        .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-        header { padding: 60px 0 40px; text-align: center; border-bottom: 1px solid #2a2e35; }
-        .badge { display: inline-block; background: rgba(255, 87, 34, 0.15); color: var(--primary); padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 16px; }
-        h1 { font-size: 2.4rem; margin-bottom: 16px; line-height: 1.2; }
-        .subtitle { color: var(--text-muted); font-size: 1.1rem; max-width: 680px; margin: 0 auto 28px; }
-        .btn { display: inline-block; background: var(--primary); color: #fff; text-decoration: none; padding: 14px 30px; border-radius: 8px; font-weight: 700; font-size: 1.05rem; transition: background 0.2s; }
-        .btn:hover { background: var(--primary-dark); }
-        section { padding: 50px 0; }
-        h2 { font-size: 1.7rem; margin-bottom: 24px; text-align: center; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-        .card { background: var(--bg-card); padding: 24px; border-radius: 12px; border: 1px solid #2a2e35; }
-        .card h3 { color: var(--primary); margin-bottom: 10px; font-size: 1.2rem; }
-        .card p { color: var(--text-muted); font-size: 0.95rem; }
-        table { width: 100%; border-collapse: collapse; background: var(--bg-card); border-radius: 12px; overflow: hidden; margin-top: 10px; }
-        th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid #2a2e35; }
-        th { background: #23272e; color: var(--primary); font-weight: 600; }
-        td { color: var(--text-light); font-size: 0.95rem; }
-        .cta-box { background: linear-gradient(135deg, #1c1f24 0%, #262a32 100%); padding: 40px; border-radius: 16px; text-align: center; border: 1px solid var(--primary); }
-        .cta-box p { color: var(--text-muted); margin: 12px 0 24px; }
-        footer { padding: 30px 0; text-align: center; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid #2a2e35; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body {
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 80% 15%, rgba(255, 87, 34, 0.08), transparent 40%),
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 32px 32px, 32px 32px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        .container { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+
+        /* Hero Section */
+        header { padding: 64px 0 54px; border-bottom: 1px solid #262a33; }
+        .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center; }
+        .badge {
+            display: inline-block;
+            background: rgba(255, 87, 34, 0.14);
+            border: 1px solid rgba(255, 87, 34, 0.35);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 18px;
+        }
+        h1 { font-size: 2.55rem; margin-bottom: 18px; line-height: 1.15; }
+        .subtitle { color: var(--text-muted); font-size: 1.06rem; margin-bottom: 28px; }
+
+        /* Pulsanti 3D */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6e40 0%, #ff5722 100%);
+            color: #fff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 6px 0 #b83208, 0 12px 24px var(--primary-glow);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 0 #b83208, 0 16px 30px var(--primary-glow); }
+        .btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #b83208; }
+
+        .btn-outline {
+            background: var(--bg-card-2);
+            color: var(--text-light);
+            border: 1px solid var(--border);
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-outline:hover, .btn-outline.active {
+            border-color: var(--primary);
+            background: rgba(255, 87, 34, 0.16);
+            color: #fff;
+        }
+
+        /* Animazioni 3D */
+        .hero-3d-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.65));
+            animation: float3d 5s ease-in-out infinite;
+        }
+        @keyframes float3d {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1.2deg); }
+        }
+        @keyframes extrudePulse {
+            0%, 100% { stroke-dashoffset: 0; }
+            50% { stroke-dashoffset: -24; }
+        }
+        @keyframes printRise {
+            0% { clip-path: inset(100% 0 0 0); opacity: 0.4; }
+            15% { opacity: 1; }
+            85% { clip-path: inset(0% 0 0 0); opacity: 1; }
+            100% { clip-path: inset(0% 0 0 0); opacity: 0.85; }
+        }
+        @keyframes nozzleScan {
+            0%, 100% { transform: translateX(-18px) translateY(0px); }
+            50% { transform: translateX(18px) translateY(-6px); }
+        }
+        .filament-flow {
+            stroke-dasharray: 8 4;
+            animation: extrudePulse 1.6s linear infinite;
+        }
+        .monument-build {
+            animation: printRise 7s ease-in-out infinite;
+        }
+        .nozzle-mover {
+            animation: nozzleScan 3.5s ease-in-out infinite;
+        }
+
+        section { padding: 62px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+        section:last-of-type { border-bottom: none; }
+        h2 { font-size: 1.85rem; margin-bottom: 12px; text-align: center; }
+        .section-sub { color: var(--text-muted); text-align: center; max-width: 680px; margin: 0 auto 36px; font-size: 1rem; }
+
+        /* Griglie e Card 3D */
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px; perspective: 1000px; }
+        .card {
+            background: linear-gradient(160deg, #1d2129 0%, #15181e 100%);
+            padding: 26px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 18px 36px rgba(255, 87, 34, 0.14);
+        }
+        .card h3 { color: #fff; margin-bottom: 10px; font-size: 1.2rem; }
+        .card p { color: var(--text-muted); font-size: 0.94rem; }
+        .tag {
+            display: inline-block;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 6px;
+            background: rgba(59, 130, 246, 0.16);
+            color: #93c5fd;
+            margin-bottom: 12px;
+        }
+        .tag.orange { background: rgba(255, 87, 34, 0.16); color: #ffab91; }
+
+        /* Bobina caricata dall'utente */
+        .spool-showcase {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 32px;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 28px;
+        }
+        .spool-photo-box {
+            background: #14171d;
+            border-radius: 14px;
+            padding: 16px;
+            border: 1px solid #2d3340;
+            text-align: center;
+        }
+        .spool-photo-box img {
+            width: 100%;
+            max-width: 290px;
+            height: auto;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.5);
+        }
+        .spool-caption { font-size: 0.8rem; color: var(--text-muted); margin-top: 10px; }
+
+        /* Box Animazione Monumenti */
+        .printer-stage {
+            background: linear-gradient(180deg, #171b22 0%, #11141a 100%);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+        }
+        .monument-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+        .stage-canvas {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, rgba(255, 87, 34, 0.08), transparent 65%);
+            border-radius: 14px;
+            padding: 16px;
+            min-height: 290px;
+        }
+        .monument-label {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 0.92rem;
+            color: #ffab91;
+            font-weight: 600;
+        }
+
+        /* Tabella */
+        .table-wrap {
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 15px 18px; text-align: left; border-bottom: 1px solid #262a33; }
+        th { background: #222630; color: var(--primary); font-weight: 700; font-size: 0.88rem; text-transform: uppercase; }
+        td { color: var(--text-light); font-size: 0.94rem; }
+        tr:last-child td { border-bottom: none; }
+        .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+
+        /* Modulo Richiesta Progetto */
+        .form-card {
+            background: linear-gradient(150deg, #1c2028 0%, #15181f 100%);
+            border: 1px solid var(--primary);
+            border-radius: 20px;
+            padding: 36px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+        }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+        .form-group { margin-bottom: 18px; text-align: left; }
+        label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 7px; color: #e5e7eb; }
+        input, select, textarea {
+            width: 100%;
+            background: #101318;
+            border: 1px solid #323846;
+            color: #fff;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+        textarea { min-height: 115px; resize: vertical; }
+        .form-note { font-size: 0.82rem; color: var(--text-muted); margin-top: 12px; }
+        .form-status { margin-top: 14px; font-size: 0.92rem; font-weight: 600; color: #86efac; }
+
+        /* CTA & Footer */
+        .cta-box {
+            background: linear-gradient(135deg, #1c2028 0%, #252a35 100%);
+            padding: 42px 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+        .cta-box p { color: var(--text-muted); max-width: 600px; margin: 12px auto 26px; }
+        footer { padding: 34px 0; text-align: center; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid #262a33; }
+
+        @media (max-width: 840px) {
+            .hero-grid, .spool-showcase, .form-grid { grid-template-columns: 1fr; text-align: center; }
+            .form-group { text-align: left; }
+            h1 { font-size: 2.1rem; }
+        }
     </style>
 </head>
 <body>
+
     <header>
         <div class="container">
-            <span class="badge">TEST SUL CAMPO & PROFILI DI STAMPA</span>
-            <h1>Filamenti 3D affidabili a partire da 10 €</h1>
-            <p class="subtitle">Analisi tecnica, parametri di estrusione testati dal vivo e prove di resistenza sui materiali Filamentor. Niente pubblicità: solo risultati reali sul piatto di stampa.</p>
-            <a href="https://filamentor.io/?ref=cuonodangelo" target="_blank" rel="noopener noreferrer" class="btn">Scopri il Catalogo Filamentor →</a>
+            <div class="hero-grid">
+                <div>
+                    <span class="badge">TEST SUL CAMPO • PROFILI STAMPA 3D</span>
+                    <h1>Filamenti 3D affidabili a partire da 10 €</h1>
+                    <p class="subtitle">Prove pratiche di estrusione, adesione, tolleranze e resistenza meccanica sui filamenti Filamentor. Solo dati reali dal piatto di stampa.</p>
+                    <a href="https://filamentor.io/?ref=cuonodangelo" target="_blank" rel="noopener noreferrer" class="btn">Scopri il Catalogo Filamentor →</a>
+                </div>
+
+                <!-- Bobina + Estrusore 3D -->
+                <div class="hero-3d-wrapper">
+                    <svg width="310" height="280" viewBox="0 0 310 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="145" cy="248" rx="115" ry="20" fill="rgba(0,0,0,0.55)"/>
+                        <polygon points="150,185 265,220 165,254 50,220" fill="#1e232d" stroke="#394150" stroke-width="2"/>
+                        <ellipse cx="95" cy="102" rx="46" ry="70" transform="rotate(-14 95 102)" fill="#232832" stroke="#3c4454" stroke-width="2"/>
+                        <path d="M98 44 L128 37 C152 33 174 60 178 93 C182 126 164 157 140 161 L110 168 Z" fill="url(#heroFilamentGrad)"/>
+                        <path d="M114 41 C138 37 160 64 164 97 C168 130 150 160 126 164" stroke="#e64a19" stroke-width="2" fill="none" opacity="0.75"/>
+                        <ellipse cx="136" cy="97" rx="46" ry="70" transform="rotate(-14 136 97)" fill="#2c323f" stroke="#4f586b" stroke-width="2"/>
+                        <ellipse cx="136" cy="97" rx="17" ry="26" transform="rotate(-14 136 97)" fill="#121417" stroke="#4f586b" stroke-width="2"/>
+                        <path d="M174 115 C215 119 222 102 222 129" stroke="#ff5722" stroke-width="4" stroke-linecap="round" fill="none"/>
+                        <path d="M174 115 C215 119 222 102 222 129" stroke="#ffab91" stroke-width="2" stroke-linecap="round" fill="none" class="filament-flow"/>
+                        <rect x="206" y="129" width="32" height="24" rx="4" fill="#374151" stroke="#64748b" stroke-width="1.5"/>
+                        <polygon points="214,153 230,153 225,167 219,167" fill="url(#brassGradHero)"/>
+                        <path d="M222 167 C222 183 192 190 172 199" stroke="#ff5722" stroke-width="3" stroke-linecap="round" fill="none" class="filament-flow"/>
+                        <defs>
+                            <linearGradient id="heroFilamentGrad" x1="95" y1="38" x2="175" y2="160" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#ff8a65"/>
+                                <stop offset="50%" stop-color="#ff5722"/>
+                                <stop offset="100%" stop-color="#bf360c"/>
+                            </linearGradient>
+                            <linearGradient id="brassGradHero" x1="214" y1="153" x2="230" y2="167" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#fde047"/>
+                                <stop offset="100%" stop-color="#ca8a04"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
         </div>
     </header>
 
+    <!-- Sezione Bobina Caricata dall'Utente -->
     <section>
         <div class="container">
-            <h2>Perché scegliere questi filamenti</h2>
-            <div class="grid">
-                <div class="card">
-                    <h3>Rapporto Qualità/Prezzo</h3>
-                    <p>Bobine tra i 10 € e i 13 € IVA inclusa: ideali per prototipazione rapida, pezzi funzionali e produzioni in serie senza rinunciare alla precisione dimensionale.</p>
+            <h2>Focus Materiale & Avvolgimento Bobina</h2>
+            <p class="section-sub">Controllo visivo dell'avvolgimento, regolarità delle spire e comportamento durante il caricamento nell'estrusore.</p>
+            <div class="spool-showcase">
+                <div class="spool-photo-box">
+                    <!-- Carica il file bobina-blu-verde.jpg nella stessa cartella di index.html su GitHub -->
+                    <img src="bobina-blu-verde.jpg" alt="Bobina di filamento blu con flangia verde lime">
+                    <div class="spool-caption">Riferimento visivo bobina (flangia verde lime & filamento blu)</div>
                 </div>
-                <div class="card">
-                    <h3>Stampa ad Alta Velocità</h3>
-                    <p>Testati su stampanti moderne con estrusore Direct Drive: flusso costante, ottima adesione tra i layer e zero intasamenti anche a velocità sostenute.</p>
-                </div>
-                <div class="card">
-                    <h3>Avvolgimento Ordinato</h3>
-                    <p>Bobine ben avvolte per evitare accavallamenti durante le stampe lunghe di diverse ore e compatibilità perfetta con sistemi multi-materiale.</p>
+                <div>
+                    <span class="tag orange">ISPEZIONE BOBINA</span>
+                    <h3>Spire ordinate e gestione del filo</h3>
+                    <p style="margin-bottom: 14px;">Un avvolgimento regolare riduce drasticamente il rischio di impuntamenti o accavallamenti durante le stampe lunghe e facilita il passaggio su guide PTFE e sistemi multi-bobina.</p>
+                    <p>Nei miei test annoto sempre: scorrevolezza iniziale, eventuali tensioni del filo sulla flangia, comportamento termico dell'ugello e qualità estetica delle superfici.</p>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- Sezione Stampanti di Riferimento + Animazione Monumenti -->
     <section>
         <div class="container">
-            <h2>Parametri di Stampa Testati (Scheda Rapida)</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Materiale</th>
-                        <th>Temp. Ugello</th>
-                        <th>Temp. Piatto</th>
-                        <th>Note dai Test</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>PLA Standard / High Speed</strong></td>
-                        <td>205 – 215 °C</td>
-                        <td>55 – 60 °C</td>
-                        <td>Ottima resa estetica, bridging pulito, zero warping.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>PETG Funzionale</strong></td>
-                        <td>235 – 245 °C</td>
-                        <td>75 – 80 °C</td>
-                        <td>Elevata resistenza meccanica e termica, ideale per staffe e supporti.</td>
-                    </tr>
-                </tbody>
-            </table>
+            <h2>Stampanti di Riferimento & Simulazione Monumenti 3D</h2>
+            <p class="section-sub">Valutazione su macchine veloci moderne (linea top <strong>Bambu Lab</strong> e <strong>Anycubic Kobra X</strong>) con animazione di stampa progressiva su grandi opere monumentali.</p>
+
+            <div class="grid-2" style="margin-bottom: 32px;">
+                <div class="card">
+                    <span class="tag">LINEA TOP BAMBU LAB</span>
+                    <h3>Bambu Lab (Serie X1 / P1 / A1)</h3>
+                    <p>Riferimento per velocità elevate, input shaping, compensazione del flusso e cambi colore automatici (AMS / AMS Lite). Ideale per verificare precisione dimensionale, tolleranze e tenuta del filamento ad alti flussi volumetrici.</p>
+                </div>
+                <div class="card">
+                    <span class="tag orange">ALTA VELOCITÀ</span>
+                    <h3>Anycubic Kobra X</h3>
+                    <p>Ottima piattaforma per testare reattività di estrusione, aderenza sul primo layer, bridging e resa estetica su geometrie complesse, parti funzionali e modelli decorativi.</p>
+                </div>
+            </div>
+
+            <div class="printer-stage">
+                <div class="monument-controls">
+                    <button type="button" class="btn-outline active" data-monument="liberty" onclick="selectMonument('liberty', this)">Statua della Libertà</button>
+                    <button type="button" class="btn-outline" data-monument="eiffel" onclick="selectMonument('eiffel', this)">Torre Eiffel</button>
+                    <button type="button" class="btn-outline" data-monument="colosseum" onclick="selectMonument('colosseum', this)">Colosseo</button>
+                </div>
+
+                <div class="stage-canvas">
+                    <svg id="monumentSvg" width="420" height="250" viewBox="0 0 420 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Piatto di stampa -->
+                        <rect x="70" y="218" width="280" height="12" rx="4" fill="#252b36" stroke="#475569" stroke-width="1.5"/>
+                        <line x1="85" y1="224" x2="335" y2="224" stroke="#ff5722" stroke-width="2" opacity="0.65"/>
+
+                        <!-- Opera 1: Statua della Libertà -->
+                        <g id="model-liberty" class="monument-build">
+                            <!-- Piedistallo -->
+                            <rect x="172" y="176" width="76" height="42" rx="3" fill="#475569"/>
+                            <rect x="180" y="158" width="60" height="18" fill="#64748b"/>
+                            <!-- Corpo e veste -->
+                            <path d="M188 158 L196 96 L224 96 L232 158 Z" fill="#2dd4bf"/>
+                            <!-- Braccio con torcia -->
+                            <path d="M222 104 L242 66 L248 70 L228 112 Z" fill="#2dd4bf"/>
+                            <circle cx="246" cy="60" r="7" fill="#fb923c"/>
+                            <path d="M246 44 C251 50 251 55 246 58 C241 55 241 50 246 44 Z" fill="#fde047"/>
+                            <!-- Testa e corona -->
+                            <circle cx="210" cy="84" r="10" fill="#2dd4bf"/>
+                            <path d="M196 80 L189 74 M202 74 L199 66 M210 72 L210 63 M218 74 L221 66 M224 80 L231 74" stroke="#5eead4" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Opera 2: Torre Eiffel (nascosta di default) -->
+                        <g id="model-eiffel" class="monument-build" style="display:none;">
+                            <!-- Gambe e traliccio -->
+                            <path d="M162 218 L198 62 L222 62 L258 218 L236 218 L218 148 L202 148 L184 218 Z" fill="#f97316" opacity="0.9"/>
+                            <rect x="182" y="152" width="56" height="7" rx="2" fill="#fdba74"/>
+                            <rect x="193" y="106" width="34" height="6" rx="2" fill="#fdba74"/>
+                            <line x1="210" y1="62" x2="210" y2="34" stroke="#fb923c" stroke-width="3" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Opera 3: Colosseo (nascosta di default) -->
+                        <g id="model-colosseum" class="monument-build" style="display:none;">
+                            <path d="M124 218 L124 102 C165 88 255 88 296 102 L296 218 Z" fill="#d97706"/>
+                            <path d="M124 142 C165 130 255 130 296 142" stroke="#92400e" stroke-width="2"/>
+                            <path d="M124 178 C165 168 255 168 296 178" stroke="#92400e" stroke-width="2"/>
+                            <!-- Archi -->
+                            <rect x="144" y="186" width="14" height="32" rx="7" fill="#11141a"/>
+                            <rect x="174" y="186" width="14" height="32" rx="7" fill="#11141a"/>
+                            <rect x="204" y="186" width="14" height="32" rx="7" fill="#11141a"/>
+                            <rect x="234" y="186" width="14" height="32" rx="7" fill="#11141a"/>
+                            <rect x="264" y="186" width="14" height="32" rx="7" fill="#11141a"/>
+                        </g>
+
+                        <!-- Testina di stampa / Ugello animato -->
+                        <g class="nozzle-mover">
+                            <rect x="194" y="16" width="32" height="14" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="1.2"/>
+                            <polygon points="204,30 216,30 212,40 208,40" fill="#facc15"/>
+                        </g>
+                    </svg>
+                </div>
+                <div id="monumentCaption" class="monument-label">Stampa in corso: Statua della Libertà (profilo dettagli, layer sottili e controllo overhang)</div>
+            </div>
         </div>
     </section>
 
+    <!-- Scheda Parametri -->
+    <section>
+        <div class="container">
+            <h2>Parametri di Stampa Testati (Scheda Rapida)</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Materiale</th>
+                            <th>Temp. Ugello</th>
+                            <th>Temp. Piatto</th>
+                            <th>Note dai Test</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="dot" style="background:#ff5722;"></span><strong>PLA Standard / High Speed</strong></td>
+                            <td>205 – 215 °C</td>
+                            <td>55 – 60 °C</td>
+                            <td>Ottima resa estetica, bridging pulito, zero warping.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="dot" style="background:#3b82f6;"></span><strong>PETG Funzionale</strong></td>
+                            <td>235 – 245 °C</td>
+                            <td>75 – 80 °C</td>
+                            <td>Elevata resistenza meccanica e termica, ideale per parti strutturali.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modulo Richieste Progetto Collegato all'Email -->
+    <section id="richieste">
+        <div class="container">
+            <h2>Hai un Progetto in Mente? Invia una Richiesta</h2>
+            <p class="section-sub">Se vuoi sottoporre un'idea di stampa 3D, un test su un materiale specifico o una richiesta di realizzazione, compila il modulo qui sotto: arriverà direttamente alla mia casella email.</p>
+
+            <div class="form-card">
+                <form id="projectRequestForm" action="https://formsubmit.co/dangelocuono@gmail.com" method="POST">
+                    <input type="hidden" name="_subject" value="Nuova Richiesta Progetto Stampa 3D dal Sito">
+                    <input type="hidden" name="_captcha" value="false">
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nome">Il tuo nome *</label>
+                            <input type="text" id="nome" name="nome" required placeholder="Es. Marco Rossi">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">La tua email *</label>
+                            <input type="email" id="email" name="email" required placeholder="nome@esempio.it">
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="materiale">Materiale / Colore preferito</label>
+                            <select id="materiale" name="materiale">
+                                <option value="PLA Standard / High Speed">PLA Standard / High Speed</option>
+                                <option value="PETG">PETG</option>
+                                <option value="Filamento Blu / Flangia Verde (Test)">Filamento Blu / Test Bobina</option>
+                                <option value="Da valutare insieme">Da valutare insieme</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tipo_progetto">Tipologia di progetto</label>
+                            <select id="tipo_progetto" name="tipo_progetto">
+                                <option value="Modello monumentale / Figurina / Display">Modello monumentale / Figurina / Display</option>
+                                <option value="Pezzo funzionale / Supporto / Staffa">Pezzo funzionale / Supporto / Staffa</option>
+                                <option value="Test materiale / Profilo di stampa">Test materiale / Profilo di stampa</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="messaggio">Descrizione del progetto, dimensioni o link modello *</label>
+                        <textarea id="messaggio" name="messaggio" required placeholder="Descrivi cosa vorresti realizzare, le dimensioni indicative e l'uso previsto..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Invia Richiesta a dangelocuono@gmail.com →</button>
+                    <div id="formStatus" class="form-status" aria-live="polite"></div>
+                    <p class="form-note">Al primo invio tramite modulo web, FormSubmit invierà una rapida email di attivazione all'indirizzo <strong>dangelocuono@gmail.com</strong> per confermare il recapito diretto.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Filamentor -->
     <section>
         <div class="container">
             <div class="cta-box">
                 <h2>Vuoi provare i filamenti Filamentor?</h2>
-                <p>Acquistando tramite il mio link partner supporti direttamente i miei prossimi test indipendenti sui materiali, senza alcun costo aggiuntivo per te.</p>
+                <p>Acquistando tramite il mio link affiliato sostieni i test indipendenti e le prove di stampa, senza alcun costo aggiuntivo per te.</p>
                 <a href="https://filamentor.io/?ref=cuonodangelo" target="_blank" rel="noopener noreferrer" class="btn">Vai allo Store Ufficiale Filamentor</a>
             </div>
         </div>
@@ -112,5 +527,65 @@
             <p><strong>Trasparenza (Affiliate Disclosure):</strong> In qualità di partner affiliato Filamentor, ricevo una piccola commissione sugli acquisti idonei effettuati tramite i link presenti in questa pagina, senza alcun sovrapprezzo per l'acquirente.</p>
         </div>
     </footer>
+
+    <script>
+        const monumentDescriptions = {
+            liberty: "Stampa in corso: Statua della Libert\u00e0 (profilo dettagli, layer sottili e controllo overhang)",
+            eiffel: "Stampa in corso: Torre Eiffel (precisione su montanti inclinati, travi e ponti)",
+            colosseum: "Stampa in corso: Colosseo (stampa ad arco, regolarit\u00e0 dei layer e adesione al piatto)"
+        };
+
+        function selectMonument(key, btnEl) {
+            document.getElementById("model-liberty").style.display = key === "liberty" ? "inline" : "none";
+            document.getElementById("model-eiffel").style.display = key === "eiffel" ? "inline" : "none";
+            document.getElementById("model-colosseum").style.display = key === "colosseum" ? "inline" : "none";
+            document.getElementById("monumentCaption").textContent = monumentDescriptions[key];
+
+            document.querySelectorAll(".monument-controls .btn-outline").forEach(b => b.classList.remove("active"));
+            if (btnEl) btnEl.classList.add("active");
+        }
+
+        // Invio asincrono con fallback automatico su mailto se bloccato o non ancora attivato
+        const form = document.getElementById("projectRequestForm");
+        const statusEl = document.getElementById("formStatus");
+
+        form.addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const data = new FormData(form);
+            const nome = data.get("nome");
+            const email = data.get("email");
+            const materiale = data.get("materiale");
+            const tipo = data.get("tipo_progetto");
+            const messaggio = data.get("messaggio");
+
+            statusEl.textContent = "Invio richiesta in corso...";
+
+            try {
+                const res = await fetch(form.action, {
+                    method: "POST",
+                    body: data,
+                    headers: { "Accept": "application/json" }
+                });
+                if (res.ok) {
+                    statusEl.textContent = "Richiesta inviata! Riceverai riscontro all'indirizzo indicato.";
+                    form.reset();
+                    return;
+                }
+            } catch (err) {
+                // Procede al fallback mailto
+            }
+
+            const subject = encodeURIComponent("Richiesta Progetto 3D da " + nome);
+            const body = encodeURIComponent(
+                "Nome: " + nome + "\n" +
+                "Email: " + email + "\n" +
+                "Materiale: " + materiale + "\n" +
+                "Tipologia: " + tipo + "\n\n" +
+                "Dettagli progetto:\n" + messaggio
+            );
+            statusEl.textContent = "Apertura client email per completare l'invio a dangelocuono@gmail.com...";
+            window.location.href = "mailto:dangelocuono@gmail.com?subject=" + subject + "&body=" + body;
+        });
+    </script>
 </body>
 </html>
